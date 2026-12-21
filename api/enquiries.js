@@ -190,7 +190,10 @@ export default async function handler(req, res) {
           custom_fields: {
             ...leadFields,
             ...existing.custom_fields,
-            ...customFields
+            ...customFields,
+            // Refresh an initial enquiry summary without erasing later counsellor notes.
+            ...(!existing.custom_fields?.admission_stage || existing.custom_fields?.admission_stage === 'New Enquiry'
+              ? { lead_summary: leadFields.lead_summary } : {})
           }
         },
         signal
